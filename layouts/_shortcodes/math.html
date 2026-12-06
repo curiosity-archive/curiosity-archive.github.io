@@ -1,0 +1,7 @@
+{{- $display := eq (.Get 0) "display" -}}
+{{- $math := transform.ToMath (strings.TrimSpace .Inner) (dict "displayMode" $display "output" "mathml") -}}
+{{- if $display -}}
+<div class="overflow-x-auto">{{ $math }}</div>
+{{- else -}}
+{{- $math -}}
+{{- end -}}
